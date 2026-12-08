@@ -32,7 +32,7 @@ public class RoverController {
     @PostMapping("/move")
     public Rover moveRover(
         // TODO: How do we extract the 'commands' value from the URL query parameters?
-        @RequestParam("commands") String commands
+        @RequestParam ("commands") String commands
     ) {
         // TODO: Pass the commands string to the service layer to execute the logic.
         return roverService.processCommands(commands);
@@ -62,9 +62,9 @@ public class Rover {
     // Default constructor: Set the starting state
     public Rover() {
         // TODO: Initialize x and y to 0, and direction to "N"
-        this.x = 0;
-        this.y =0;
-        this.direction ="N";
+        
+        this.y = 0;
+        this.direction = "N";
     }
 
     // Parameterized constructor: Initialize with specific values
@@ -74,7 +74,7 @@ public class Rover {
         // TODO: How do we store the incoming vertical position?
         this.y = y;
         // TODO: How do we save the provided facing direction?
-        this.direction = direction;
+        this.direction =direction;
     }
 
     // Setters and Getters
@@ -120,11 +120,12 @@ import org.springframework.stereotype.Service;
 public class RoverService {
 
     private final Rover rover;
+   
 
     // Initialize the Rover when the service starts
     public RoverService() {
         // TODO: Instantiate the 'rover' object so it's not null
-        this.rover = new Rover();;
+        this.rover = new Rover();
     }
 
     // Processes a string of commands (e.g., "FFRFFL")
@@ -156,7 +157,7 @@ public class RoverService {
         rover.setX(0);
         rover.setY(0);
         // TODO: Reset facing direction to default "N"
-       rover.setDirection("N");
+        rover.setDirection("N");
 
         return rover;
     }
@@ -228,7 +229,7 @@ public class RoverService {
             case "W":
                 // TODO: Facing West means moving LEFT on the X-axis.
                 // Ensure we don't go below the left boundary (0).
-                if (currentX >0) {
+                if (currentX > 0) {
                     rover.setX(currentX - 1);
                 }
                 break;

@@ -22,18 +22,18 @@ public class EncryptionController {
     // 2. ENCRYPT ENDPOINT
     // TODO: Map this method to handle GET requests at "/encrypt"
     @GetMapping("/encrypt")
-    public EncryptionResponse encrypt(@RequestParam("message") String message) {
+    public EncryptionResponse encrypt(@RequestParam ("message") String message) {
         // TODO: Call the service's encrypt method
         String encrypted = encryptionService.encrypt(message);
         
         // TODO: Return a new EncryptionResponse object with message, encrypted text, and the string "encryption"
-        return new EncryptionResponse(message,encrypted, "encryption");
+        return new EncryptionResponse(message, encrypted, "encryption");
     }
 
     // 3. DECRYPT ENDPOINT
     // TODO: Map this method to handle GET requests at "/decrypt"
     @GetMapping("/decrypt")
-    public EncryptionResponse decrypt(@RequestParam("message") String message) {
+    public EncryptionResponse decrypt(@RequestParam ("message") String message) {
         // TODO: Call the service's decrypt method
         String decrypted = encryptionService.decrypt(message);
         
@@ -125,7 +125,7 @@ public class EncryptionService {
                    3. Apply modulo 26 to stay within alphabet bounds
                    4. Add the base back to return to the correct ASCII range
                 */
-                char transformed = (char) (((character - base + shift) % 26) + base);
+                char transformed = (char)((character - base + shift) % 26 + base);
                 
                 result.append(transformed);
             } else {
